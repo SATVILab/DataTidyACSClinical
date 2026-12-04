@@ -1,53 +1,86 @@
 # DataTidyACSClinical
 
-**R package providing standardized ACS clinical metadata**
+R package providing tidy Adolescent Cohort Study (ACS) clinical metadata
 
-The goal of `DataTidyACSClinical` is to clean, standardize, and package the clinical metadata from the Adolescent Cohort Study (ACS) for use in R.
+`DataTidyACSClinical` packages the tidy, de-identified clinical metadata from the Adolescent Cohort Study (ACS) extracted from the private [`FredHutch/TuberculomicsCompendium`](https://github.com/FredHutch/TuberculomicsCompendium) repository (`_data_raw/data_tidy_clinical.rda`) into an installable R data package (`data_tidy_clinical`) and derives a summary table of progressors and matched controls (`data_tidy_acs_participants`).
 
-This repository takes the original clinical database exports and processes them into a tidy, de-identified dataset (`data_tidy_clinical`) that can be easily loaded into analysis workflows.
+This repository is part of the [`CompACSCyTOFTCells`](https://github.com/SATVILab/CompACSCyTOFTCells) research compendium, though it can be installed and used standalone.
 
-> **Note:** This repository provides the *clinical data only*. The scripts that generate the final, integrated dataset (linking this clinical data with assay data) are located in the [FredHutch/TuberculomicsCompendium](https://github.com/FredHutch/TuberculomicsCompendium) repository.
+## Contents
 
-## 📦 Usage
+- [Installation & usage](#installation--usage)
+- [Available datasets](#available-datasets)
+- [Reproducing / rebuilding](#reproducing--rebuilding)
+- [Data origin & citation](#data-origin--citation)
+- [License](#license)
 
-This repository is structured as an R package. You can install it and load the cleaned dataset directly.
+---
 
-### 1. Installation
+## Installation & usage
+
+Install directly from GitHub:
 
 ```r
-# Install directly from GitHub
+# install.packages("remotes")
 remotes::install_github("SATVILab/DataTidyACSClinical")
 ```
 
-### 2. Loading the Data
-
-Once installed, the processed clinical data is available via the standard `data()` command:
+Load the packaged datasets:
 
 ```r
 library(DataTidyACSClinical)
 
-# Load the tidy clinical dataset
 data("data_tidy_clinical")
+data("data_tidy_acs_participants")
 
-# Inspect the data
 head(data_tidy_clinical)
+head(data_tidy_acs_participants)
 ```
 
-## 📄 Data Origin & Context
+---
 
-The clinical data processed by this repository originates from the **Adolescent Cohort Study** conducted in Worcester, South Africa. This longitudinal study investigated TB incidence and risk factors in adolescents.
+## Available datasets
 
-**This repository does not generate the data; it provides the code to clean and format the dataset for public use.**
+| Dataset | Dimensions | Description |
+|---|---:|---|
+| `data_tidy_clinical` | 35,508 × 125 | Full longitudinal ACS clinical metadata (fixed and visit-level variables). See `?data_tidy_clinical` for field definitions and missing-value codes (`999` = structurally missing, `998` = accidentally missing). |
+| `data_tidy_acs_participants` | 150 × 2 | Unique progressors and matched controls (`ProgressorOrControl == "yes"`), with columns `SubjectID` and `Progressor`. |
 
-## 📄 Citation
+---
 
-Please cite the **Original Cohort Study** if you use this dataset in your research. If you use this R package to access the cleaned data, please also cite the **Software**.
+## Reproducing / rebuilding
 
-### 1. Cite the Original Cohort Study (Data Source)
+The upstream cleaning from the original clinical database exports was performed in [`FredHutch/TuberculomicsCompendium`](https://github.com/FredHutch/TuberculomicsCompendium); this repository starts from the resulting `_data_raw/data_tidy_clinical.rda` snapshot.
 
-**Crucial:** This paper describes the study design, recruitment, and original data collection.
+To rebuild the packaged `.rda` files and CSV exports from `_data_raw/data_tidy_clinical.rda`:
 
-> **Mahomed H, Ehrlich R, Hawkridge T, Hatherill M, et al.** "TB Incidence in an Adolescent Cohort in South Africa." *PLoS ONE* 8(3): e59652 (2013). DOI: 10.1371/journal.pone.0059652
+```bash
+git clone https://github.com/SATVILab/DataTidyACSClinical.git
+cd DataTidyACSClinical
+```
+
+In R (with working directory `DataTidyACSClinical/`):
+
+```r
+renv::restore(prompt = FALSE)
+projr::projr_build_dev()
+```
+
+This renders `data_tidy_clinical.Rmd`, regenerates `data/data_tidy_clinical.rda` and `data/data_tidy_acs_participants.rda`, and writes `.rda` and `.csv` copies to `_output/`.
+
+*(Container option: you can also run this inside the shared compendium container — `ghcr.io/satvilab/compacscytoftcells:latest`, or `compacscytoftcells.sif` archived on Zenodo [`10.5281/zenodo.18402521`](https://doi.org/10.5281/zenodo.18402521); see [`CompACSCyTOFTCells`](https://github.com/SATVILab/CompACSCyTOFTCells).)*
+
+---
+
+## Data origin & citation
+
+The clinical data originates from the Adolescent Cohort Study (ACS) conducted in Worcester, South Africa, investigating TB incidence and risk factors in adolescents.
+
+### 1. Original Cohort Study (Data Source)
+
+> Mahomed H, Ehrlich R, Hawkridge T, Hatherill M, et al. "TB Incidence in an Adolescent Cohort in South Africa."
+> *PLoS ONE* 8(3): e59652 (2013).
+> DOI: 10.1371/journal.pone.0059652
 
 ```bibtex
 @article{mahomed_etal13,
@@ -62,22 +95,28 @@ Please cite the **Original Cohort Study** if you use this dataset in your resear
 }
 ```
 
-### 2. Cite this Software (R Package)
-Citing this package acknowledges the work involved in cleaning, standardizing, and publishing the data.
+### 2. This Software (R Package)
 
-> **Rodo MJ & Scriba TJ.** (2026). *DataTidyACSClinical* [Computer software]. Version 1.0.0. SATVI, University of Cape Town.
+> Rodo MJ, Finak G, Van P, Rozot V, Kimbung S, Gottardo R, Hanekom WA, Bilek N, Fisher M, Little F, Hatherill M & Scriba TJ.
+> (2026).
+> *DataTidyACSClinical* [Computer software].
+> Version 1.1.0.
+> South African Tuberculosis Vaccine Initiative (SATVI), University of Cape Town.
 
 ```bibtex
-@software{rodo_scriba_clinical_2026,
-  author = {Rodo, Miguel J and Scriba, Thomas J},
+@software{rodo_etal_clinical_2026,
+  author = {Rodo, Miguel J and Finak, Greg and Van, Phu and Rozot, Virginie and Kimbung, Stanley and Gottardo, Raphael and Hanekom, Willem A and Bilek, Nicole and Fisher, Michelle and Little, Francesca and Hatherill, Mark and Scriba, Thomas J},
   title = {DataTidyACSClinical},
   year = {2026},
-  publisher = {SATVI, University of Cape Town},
-  version = {1.0.0},
+  publisher = {South African Tuberculosis Vaccine Initiative (SATVI), University of Cape Town},
+  version = {1.1.0},
   url = {https://github.com/SATVILab/DataTidyACSClinical}
 }
 ```
 
+---
+
 ## License
 
-This code is licensed under the Apache version 2.0 license to the University of Cape Town. See the [LICENSE](LICENSE) file for details.
+This repository is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.
+See [LICENSE.md](LICENSE.md) for details.

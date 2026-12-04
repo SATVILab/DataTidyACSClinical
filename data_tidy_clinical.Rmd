@@ -9,9 +9,9 @@ knitr::opts_chunk$set(echo = FALSE)
   
 Save `data_tidy_clinical.rds` from `TuberculomicsCompendium` if it is not available. This is the full clinical data set for the ACS, including all variables.
 ```{r }
-dir_output <- projr::projr_dir_get("output")
-load(projr::projr_path_get("data-raw", "data_tidy_clinical.rda"))
-usethis::use_data(data_tidy_clinical, overwrite = TRUE)
+dir_output <- projr::projr_path_get_dir("output")
+load(projr::projr_path_get("raw-data", "data_tidy_clinical.rda"))
+projr::projr_use_data(data_tidy_clinical, overwrite = TRUE)
 ```
 
 However, you only need the names of progressors and matched controls. I've also included whether or not they progressed.
@@ -27,15 +27,17 @@ data_tidy_acs_participants <- data_tidy_clinical |>
     dplyr::slice(1) |>
     dplyr::ungroup()
 
-usethis::use_data(data_tidy_acs_participants, overwrite = TRUE)
+projr::projr_use_data(data_tidy_acs_participants, overwrite = TRUE)
 
 file.copy(
-  "data/data_tidy_acs_participants.rda",
+  projr::projr_path_get("data", "data_tidy_acs_participants.rda"),
   file.path(dir_output, "data_tidy_acs_participants.rda"),
+  overwrite = TRUE
 )
 file.copy(
-  "data/data_tidy_clinical.rda",
+  projr::projr_path_get("data", "data_tidy_clinical.rda"),
   file.path(dir_output, "data_tidy_clinical.rda"),
+  overwrite = TRUE
 )
 readr::write_csv(
   data_tidy_acs_participants,

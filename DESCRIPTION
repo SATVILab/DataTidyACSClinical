@@ -1,14 +1,20 @@
 Package: DataTidyACSClinical
-Title: Provision ACS clinical data
-Version: 1.1.0
-Authors@R: person("Miguel", "Rodo", , "miguel.rodo@outlook.com", role = c("aut", "cre"))
-Maintainer: Miguel Rodo <miguel.rodo@outlook.com>
-Description: Provision ACS clinical data
+Title: ACS clinical data
+Version: 1.1.1
+Authors@R: c( person("Miguel J.", "Rodo", email = "miguel.rodo@uct.ac.za", role = c("aut", "cre"), comment = c(ORCID =
+               "0000-0002-2036-4878")), person("Greg", "Finak", role = "aut"), person("Phu", "Van", role = "aut"), person("Virginie",
+               "Rozot", role = "ctb"), person("Stanley", "Kimbung", role = "ctb"), person("Raphael", "Gottardo", role = "ctb"),
+               person("Willem A.", "Hanekom", role = "ctb"), person("Nicole", "Bilek", role = "ctb"), person("Michelle", "Fisher", role =
+               "ctb"), person("Francesca", "Little", role = "ctb"), person("Mark", "Hatherill", role = "ctb"), person("Thomas J.",
+               "Scriba", email = "thomas.scriba@uct.ac.za", role = "ctb"), person("University of Cape Town", role = "cph", comment =
+               "South African Tuberculosis Vaccine Initiative (SATVI)") )
+Maintainer: Miguel J. Rodo <miguel.rodo@uct.ac.za>
+Description: Provision ACS clinical data.
 License: CC BY 4.0
 URL: https://github.com/SATVILab/DataTidyACSClinical/#readme
 BugReports: https://github.com/SATVILab/DataTidyACSClinical/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.2.3
 Depends: R (>= 2.10)
 LazyData: true
+Config/roxygen2/version: 8.1.2
