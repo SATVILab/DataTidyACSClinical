@@ -1456,12 +1456,12 @@
     },
     "projr": {
       "Package": "projr",
-      "Version": "0.16.2",
+      "Version": "0.21.1",
       "Source": "GitHub",
       "Title": "Facilitate Reproducible and Archived Projects",
-      "Authors@R": "c( person(\"Miguel\", \"Rodo\", email = \"miguel.rodo@uct.ac.za\", role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0002-2036-4878\")), person(\"Alexander\", \"Peslyak\", role = \"ctb\", comment = \"Bundled MD5 implementation\") )",
+      "Authors@R": "c( person(\"Miguel\", \"Rodo\", email = \"miguel.rodo@uct.ac.za\", role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0002-2036-4878\")), person(\"Alexander\", \"Peslyak\", role = \"ctb\", comment = \"Bundled MD5 implementation\"), person(\"BLAKE3 team\", role = \"ctb\", comment = \"Bundled BLAKE3 portable C implementation (CC0 1.0)\"), person(\"usethis authors\", role = \"cph\", comment = \"Licence templates in inst/templates\") )",
       "Maintainer": "Miguel Rodo <miguel.rodo@uct.ac.za>",
-      "Description": "Run R scripts and render 'Quarto', 'R Markdown' and 'bookdown' documents in a configured order. Record file hashes for each version of an analysis. Archive inputs and outputs locally, in 'GitHub' releases, in 'S3' buckets or on 'Hugging Face', and restore the inputs for a checked-out version.",
+      "Description": "Run R scripts and render 'Quarto', 'R Markdown' and 'bookdown' documents in a configured order. Record file hashes for each version of an analysis. Archive inputs and outputs locally, in 'GitHub' releases, in 'Amazon S3' (Simple Storage Service) compatible buckets or on 'Hugging Face', and restore the inputs for a checked-out version.",
       "License": "MIT + file LICENSE",
       "Copyright": "2022 projr authors. See COPYRIGHTS for the bundled MD5 and BLAKE3 code.",
       "Encoding": "UTF-8",
@@ -1491,6 +1491,7 @@
       "LinkingTo": [
         "cpp11"
       ],
+      "SystemRequirements": "Git (optional, for version control), Quarto CLI (optional, for Quarto documents), Pandoc (optional, for R Markdown), Python or uv (optional, for Python scripts and 'Hugging Face' remotes)",
       "Suggests": [
         "remotes",
         "roxygen2",
@@ -1515,20 +1516,21 @@
         "pak",
         "paws.storage",
         "waldo",
-        "zip (>= 3.0.0)"
+        "zip (>= 3.0.0)",
+        "keyring"
       ],
       "Config/testthat/edition": "3",
       "URL": "https://satvilab.github.io/projr/, https://github.com/SATVILab/projr",
       "BugReports": "https://github.com/SATVILab/projr/issues",
       "VignetteBuilder": "knitr",
-      "Config/roxygen2/version": "8.1.1",
-      "Author": "Miguel Rodo [aut, cre] (<https://orcid.org/0000-0002-2036-4878>), Alexander Peslyak [ctb] (Bundled MD5 implementation)",
+      "Config/roxygen2/version": "8.1.2",
+      "Author": "Miguel Rodo [aut, cre] (<https://orcid.org/0000-0002-2036-4878>), Alexander Peslyak [ctb] (Bundled MD5 implementation), BLAKE3 team [ctb] (Bundled BLAKE3 portable C implementation (CC0 1.0)), usethis authors [cph] (Licence templates in inst/templates)",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteUsername": "SATVILab",
       "RemoteRepo": "projr",
-      "RemoteRef": "v0.16.2",
-      "RemoteSha": "859d7ca16757131479d8424c286b6f74dd9bab83"
+      "RemoteRef": "e16b2308309f65302eeb8df70ca6b09566c8c9d3",
+      "RemoteSha": "e16b2308309f65302eeb8df70ca6b09566c8c9d3"
     },
     "ps": {
       "Package": "ps",
