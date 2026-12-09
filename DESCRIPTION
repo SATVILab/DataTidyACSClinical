@@ -1,6 +1,6 @@
 Package: DataTidyACSClinical
 Title: ACS clinical data
-Version: 1.1.1
+Version: 1.1.1-1
 Authors@R: c( person("Miguel J.", "Rodo", email = "miguel.rodo@uct.ac.za", role = c("aut", "cre"), comment = c(ORCID =
                "0000-0002-2036-4878")), person("Greg", "Finak", role = "aut"), person("Phu", "Van", role = "aut"), person("Virginie",
                "Rozot", role = "ctb"), person("Stanley", "Kimbung", role = "ctb"), person("Raphael", "Gottardo", role = "ctb"),
