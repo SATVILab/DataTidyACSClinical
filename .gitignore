@@ -41,3 +41,6 @@ _environment.local
 /data_tidy_clinical_files/
 /data_tidy_clinical_cache/
 # End of projr section
+/.comp/agent/
+/.comp/notes/
+/.comp/artefacts/

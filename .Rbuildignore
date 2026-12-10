@@ -45,3 +45,4 @@
 ^data_tidy_clinical_cache/
 ^data_tidy_clinical_cache$
 # End of projr section
+^\.comp/(agent|notes|artefacts)($|/)
